@@ -1,0 +1,29 @@
+# markdown: a built-in language pack (docs/develop/packs.md)
+schema = 1
+summary = "Markdown language support"
+
+[files]
+extensions = ["md", "markdown", "mdown", "mkd", "mkdn"]
+
+# the block grammar and, as a second layer over each paragraph and table cell, the inline one
+[[grammars]]
+name = "markdown"
+repo = "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
+commit = "a17750cc77a990ed1995a148dc1fc32acc6929eb"
+tree_sha256 = "b74a910747db7bc0c74f3f43c2656618e9147163e7ce1722c7b64a1ddc1efc77"
+src = "tree-sitter-markdown/src"
+required = true
+
+[[grammars]]
+name = "markdown-inline"
+repo = "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
+commit = "a17750cc77a990ed1995a148dc1fc32acc6929eb"
+tree_sha256 = "b74a910747db7bc0c74f3f43c2656618e9147163e7ce1722c7b64a1ddc1efc77"
+src = "tree-sitter-markdown-inline/src"
+required = true
+# marks that stay open cost this grammar more than linear time and deeper recursion with each byte
+part_bytes_most = 16384
+
+# the signs of a comment (the command that comments lines)
+[comments]
+block = ["<!--", "-->"]
